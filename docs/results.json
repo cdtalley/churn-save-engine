@@ -1,0 +1,154 @@
+{
+  "synthetic": true,
+  "true_uplift_by_baseline_risk": {
+    "(-0.001, 0.1]": {
+      "customers": 2825,
+      "true_uplift": 0.0017867216796490224
+    },
+    "(0.1, 0.3]": {
+      "customers": 3385,
+      "true_uplift": 0.08204000270108278
+    },
+    "(0.3, 0.5]": {
+      "customers": 1564,
+      "true_uplift": 0.18133093121811927
+    },
+    "(0.5, 0.7]": {
+      "customers": 850,
+      "true_uplift": 0.20304228673971692
+    },
+    "(0.7, 0.85]": {
+      "customers": 303,
+      "true_uplift": 0.15151168704950094
+    },
+    "(0.85, 1.0]": {
+      "customers": 73,
+      "true_uplift": 0.062052985110075454
+    }
+  },
+  "config": {
+    "n_customers": 30000,
+    "seed": 42,
+    "cutoff": "2025-06-30",
+    "treat_prob": 0.5,
+    "cost_per_contact": 150.0,
+    "budget_fraction": 0.1,
+    "split": {
+      "train": 16500,
+      "valid": 4500,
+      "test": 9000
+    }
+  },
+  "pilot": {
+    "churn_control": 0.2456058588548602,
+    "churn_treated": 0.15700934579439252,
+    "churn_reduction": 0.08859651306046767,
+    "ci_low": 0.07957778372543606,
+    "ci_high": 0.09761524239549929
+  },
+  "leakage": {
+    "naive_auc": 1.0,
+    "naive_flagged_columns": [
+      "account_status",
+      "cancel_date",
+      "days_since_last_login",
+      "final_invoice_amount",
+      "winback_offers_sent"
+    ],
+    "naive_high_findings": 7,
+    "pit_auc": 0.7533977480863985,
+    "pit_high_findings": 0
+  },
+  "churn_model": {
+    "evaluated_on": "untreated test customers",
+    "n_eval": 4506,
+    "uncalibrated": {
+      "auc": 0.7763394462423588,
+      "brier": 0.14850964929156052,
+      "ece": 0.01980679676488999
+    },
+    "calibrated": {
+      "auc": 0.7764923952073688,
+      "brier": 0.1486282335072191,
+      "ece": 0.020336478524151706
+    },
+    "oracle_auc": 0.7923054046662854
+  },
+  "uplift": {
+    "selected_on_validation": "x_learner",
+    "validation_qini_coefficient": {
+      "t_learner": 42.02265441806499,
+      "x_learner": 47.305380769410505
+    },
+    "test": {
+      "t_learner": {
+        "auuc": 284.4061504169608,
+        "qini_coefficient": 85.38018503746684,
+        "corr_with_true_uplift": 0.7696228336924257
+      },
+      "x_learner": {
+        "auuc": 287.0393843284644,
+        "qini_coefficient": 88.01341894897043,
+        "corr_with_true_uplift": 0.8267578932437929
+      },
+      "churn_risk": {
+        "auuc": 287.4497271843003,
+        "qini_coefficient": 88.4237618048063,
+        "corr_with_true_uplift": 0.6767449849269422
+      },
+      "oracle": {
+        "auuc": 304.61027791151116,
+        "qini_coefficient": 105.58431253201717
+      },
+      "random": {
+        "auuc": 186.29045983084143,
+        "qini_coefficient": -12.735505548652561
+      }
+    }
+  },
+  "policy": {
+    "budget": 135000.0,
+    "cost_per_contact": 150.0,
+    "uplift_policy": {
+      "contacts": 900,
+      "spend": 135000.0,
+      "incremental_retained_revenue": 178735.68000000005,
+      "net_incremental_revenue": 43735.68000000005,
+      "expected_incremental_retained_revenue": 488086.695485327,
+      "expected_net_incremental_revenue": 353086.695485327,
+      "incremental_retained_revenue_dr": 446206.6322703401,
+      "net_incremental_revenue_dr": 311206.6322703401
+    },
+    "risk_ranking_policy": {
+      "contacts": 900,
+      "spend": 135000.0,
+      "incremental_retained_revenue": 299745.36,
+      "net_incremental_revenue": 164745.36,
+      "expected_incremental_retained_revenue": 154616.7277377767,
+      "expected_net_incremental_revenue": 19616.727737776702,
+      "incremental_retained_revenue_dr": 304470.3602952387,
+      "net_incremental_revenue_dr": 169470.36029523867
+    },
+    "oracle_policy": {
+      "contacts": 900,
+      "spend": 135000.0,
+      "incremental_retained_revenue": 687400.8,
+      "net_incremental_revenue": 552400.8,
+      "expected_incremental_retained_revenue": 597182.065322835,
+      "expected_net_incremental_revenue": 462182.065322835,
+      "incremental_retained_revenue_dr": 580373.1047898149,
+      "net_incremental_revenue_dr": 445373.1047898149
+    },
+    "net_diff_uplift_minus_risk_dr": {
+      "diff": 141736.2719751014,
+      "ci_low": -262941.5112055678,
+      "ci_high": 532197.8336755157
+    },
+    "net_diff_uplift_minus_risk_ipw": {
+      "diff": -121009.67999999988,
+      "ci_low": -931056.4500000001,
+      "ci_high": 643246.6979999992
+    },
+    "overlap_contacts": 217
+  }
+}

@@ -21,7 +21,7 @@ Everything below was generated and measured in this repository on **synthetic da
 
 In all three, outreach costs money and the response varies by person. A model that only predicts churn cannot tell a team where that money does the most good.
 
-## Where this came from
+## Production context
 
 In a higher-education client engagement, Drake Talley rebuilt an inherited churn model. Its best feature was `exit_date`, a column that only exists after a customer leaves. Once the leak was found and removed, the honest model landed at **0.81 test AUC**, a number the team could defend. The write-up is [The Model Wasn't Broken. The Features Were.](https://medium.com/@cdraket/the-model-wasnt-broken-the-features-were-ee15ec1ce485), and the audit tool that came out of it is [leakage-audit](https://github.com/cdtalley/leakage-audit).
 

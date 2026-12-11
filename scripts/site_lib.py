@@ -230,6 +230,9 @@ def flow(nodes, edges, cols=3, node_w=210, node_h=70, gx=56, gy=46, mobile_order
     return f'<div class="fig"><div class="desk">{build("d")}</div><div class="mob">{"".join(mp)}</div></div>'
 
 
+OG_BASE = "https://churn-save-engine.vercel.app"
+
+
 def page(*, repo, title, tagline, lede, sections, desc, kicker=None, extra_links=()):
     gh = f"https://github.com/cdtalley/{repo}"
     links = "".join(f'<a class="btn" href="{esc(u)}">{esc(t)}</a>' for t, u in extra_links)
@@ -240,6 +243,10 @@ def page(*, repo, title, tagline, lede, sections, desc, kicker=None, extra_links
 <meta name="description" content="{esc(desc)}">
 <meta name="theme-color" content="#05070c">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
+<meta property="og:type" content="website"><meta property="og:url" content="{OG_BASE}/">
+<meta property="og:image" content="{OG_BASE}/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{OG_BASE}/og.png">
+<link rel="canonical" href="{OG_BASE}/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <style>{CSS}</style></head>
@@ -310,6 +317,9 @@ def _favicon_ico() -> bytes:
 
 def write_site(out: Path, html_text: str, copy=()):
     out.mkdir(parents=True, exist_ok=True)
+    og = Path(__file__).resolve().parent.parent / "docs" / "og.png"
+    if og.exists():
+        shutil.copy(og, out / "og.png")
     (out / "index.html").write_text(html_text, encoding="utf-8")
     (out / "favicon.svg").write_text(FAVICON_SVG, encoding="utf-8")
     (out / "favicon.ico").write_bytes(_favicon_ico())

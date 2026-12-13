@@ -7,7 +7,7 @@
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
-**Churn models tell you who will leave. This tells you who you can actually keep.**
+**Churn models tell you who will leave. Whether a call keeps them is noisier, and this repo says when the evidence is too weak to call it.**
 
 A retention team has a fixed budget for calls, offers and discounts. The usual playbook ranks customers by churn risk and contacts the top of the list. That list is full of customers who were never going to stay, customers who would have stayed anyway, and the occasional customer an unprompted call pushes out the door. `churn-save-engine` is an end-to-end pipeline that replaces "contact the most likely to churn" with "contact whoever returns the most retained revenue per dollar": leakage-safe point-in-time features, a calibrated churn model, an uplift model trained on a randomized outreach pilot, and a budgeted contact policy.
 
@@ -17,7 +17,7 @@ Everything below was generated and measured in this repository on **synthetic da
 
 ## In plain language
 
-Companies with a retention budget usually call the customers most likely to leave. Many of those customers would leave anyway, and some would have stayed without a call, so part of the budget is wasted. This project uses a randomized test, where half the customers got outreach and half did not, to learn who actually responds to a call, then spends a fixed budget on those people. On synthetic data, outreach cut churn from 24.6% to 15.7%, and a safety check blocked a table of inputs that scored a fake-perfect 1.000 and replaced it with an honest 0.753. In 5 of 5 simulated worlds where the true answer is known the targeted approach came out ahead, but on the single pilot draw the measured gap is too noisy to call.
+Companies with a retention budget usually call the customers most likely to leave. Many of those customers would leave anyway, and some would have stayed without a call, so part of the budget is wasted. This project uses a randomized test, where half the customers got outreach and half did not, to learn who actually responds to a call, then spends a fixed budget on those people. On synthetic data, outreach cut churn from 24.6% to 15.7%, and a safety check blocked a table of inputs that scored a fake-perfect 1.000 and replaced it with an honest 0.753. In 5 of 5 simulated worlds where the true answer is known the targeted approach came out ahead. On the single pilot draw, the 95% confidence interval for uplift minus risk ranking crosses zero (both the doubly robust estimate and inverse-propensity weighting), so that draw is not a measured win.
 
 ## Who pays for this
 

@@ -2,6 +2,8 @@
 
 **[Live demo: https://churn-save-engine.vercel.app](https://churn-save-engine.vercel.app)** (results from this repo's committed synthetic-data run)
 
+[![Live demo page: top of the page, desktop](docs/demo-screenshot.png)](https://churn-save-engine.vercel.app)
+
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
@@ -12,6 +14,10 @@ A retention team has a fixed budget for calls, offers and discounts. The usual p
 Everything below was generated and measured in this repository on **synthetic data**. No real customer records are used.
 
 ![Naive vs point-in-time features](docs/leakage_auc.png)
+
+## In plain language
+
+Companies with a retention budget usually call the customers most likely to leave. Many of those customers would leave anyway, and some would have stayed without a call, so part of the budget is wasted. This project uses a randomized test, where half the customers got outreach and half did not, to learn who actually responds to a call, then spends a fixed budget on those people. On synthetic data, outreach cut churn from 24.6% to 15.7%, and a safety check blocked a table of inputs that scored a fake-perfect 1.000 and replaced it with an honest 0.753. In 5 of 5 simulated worlds where the true answer is known the targeted approach came out ahead, but on the single pilot draw the measured gap is too noisy to call.
 
 ## Who pays for this
 

@@ -68,6 +68,7 @@ uplift_svg = hbar(
 )
 
 body = ""
+body += section("plain", "In plain language", "<p>Companies with a retention budget usually call the customers most likely to leave. Many of those customers would leave anyway, and some would have stayed without a call, so part of the budget is wasted. This project uses a randomized test, where half the customers got outreach and half did not, to learn who actually responds to a call, then spends a fixed budget on those people. On synthetic data, outreach cut churn from 24.6% to 15.7%, and a safety check blocked a table of inputs that scored a fake-perfect 1.000 and replaced it with an honest 0.753. In 5 of 5 simulated worlds where the true answer is known the targeted approach came out ahead, but on the single pilot draw the measured gap is too noisy to call.</p>")
 body += section(
     "what",
     "What it does",
